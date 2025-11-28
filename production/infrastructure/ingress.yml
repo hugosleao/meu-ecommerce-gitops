@@ -1,0 +1,60 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  annotations:
+    alb.ingress.kubernetes.io/backend-protocol: HTTPS
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:<AWS_ACCOUNT_ID>:certificate/307f252a-f107-4160-9890-a7aba1ae3e6f
+    alb.ingress.kubernetes.io/healthcheck-protocol: HTTPS
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/load-balancer-name: nsse-ingress-prod
+    alb.ingress.kubernetes.io/scheme: internal
+    external-dns.alpha.kubernetes.io/hostname: backend.meuecommerce.local
+    alb.ingress.kubernetes.io/security-groups: nsse-production-alb-security-group,nsse-production-worker-security-group
+spec:
+  ingressClassName: alb
+  rules:
+  - http:
+      paths:
+      - path: /healthchecks
+        pathType: Prefix
+        backend:
+          service:
+            name: nsse-health-checker-prod
+            port:
+              number: 4443
+      - path: /identity
+        pathType: Prefix
+        backend:
+          service:
+            name: nsse-identity-server-prod
+            port:
+              number: 4443
+      - path: /invoice
+        pathType: Prefix
+        backend:
+          service:
+            name: nsse-invoice-generator-prod
+            port:
+              number: 4443
+      - path: /main
+        pathType: Prefix
+        backend:
+          service:
+            name: nsse-main-prod
+            port:
+              number: 4443
+      - path: /notificator
+        pathType: Prefix
+        backend:
+          service:
+            name: nsse-notificator-prod
+            port:
+              number: 4443
+      - path: /order
+        pathType: Prefix
+        backend:
+          service:
+            name: nsse-order-prod
+            port:
+              number: 4443
