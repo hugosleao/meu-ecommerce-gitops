@@ -15,7 +15,7 @@ para gerenciar os arquivos de infraestrutura e compartilhados entre todos os cha
 Faça o build das imagens docker e envie para seus respectivos repositórios no ECR - se já não o fez.
 Lembre-se que os Dockerfiles não estão situados neste repositório, mas no repositório meu-ecommerce.
 
-📌 **Repositório:** [meu-ecommerce](https://github.com/hugoleao/meu-ecommerce)
+📌 **Repositório:** [meu-ecommerce](https://github.com/hugosleao/meu-ecommerce)
 
 ```bash
 cd ./meu-ecommerce
